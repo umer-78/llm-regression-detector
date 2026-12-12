@@ -80,9 +80,9 @@ def compare(base, candidate, by="task", examples=3):
 def report(base_name, cand_name, overall, results):
     pct = lambda x: f"{100 * x:.1f}%"
     lines = [f"## {base_name} → {cand_name}", "",
-             f"Overall: {pct(overall['base'])} → {pct(overall['candidate'])} on {overall['questions']:,} questions "
+             (f"Overall: {pct(overall['base'])} → {pct(overall['candidate'])} on {overall['questions']:,} questions "
              f"({overall['broke']} broke, {overall['fixed']} fixed). Mean output tokens "
-             f"{overall['output_tokens']['base']:.0f} → {overall['output_tokens']['candidate']:.0f}.", "",
+             f"{overall['output_tokens']['base']:.0f} → {overall['output_tokens']['candidate']:.0f}."), "",
              "| Task | Questions | Before | After | Broke | Fixed | p (Holm) | Verdict |", "|---|---|---|---|---|---|---|---|"]
     for r in results:
         lines.append(f"| {r.task} | {r.questions} | {pct(r.base)} | {pct(r.candidate)} | {r.broke} | {r.fixed} | "
